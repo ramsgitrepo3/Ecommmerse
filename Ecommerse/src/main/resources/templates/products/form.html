@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add/Edit Product</title>
+    <style>
+        /* Background with gradient */
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            transition: background 0.3s ease;
+        }
+
+        /* Form container */
+        form {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            border: 2px solid #f5f5f5;
+        }
+
+        form:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Heading */
+        h1 {
+            font-size: 28px;
+            color: #ff6b6b;
+            text-align: center;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* Input and textarea styles */
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 2px solid #ccc;
+            border-radius: 12px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            outline: none;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        textarea:focus {
+            border-color: #ff6b6b;
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+        }
+
+        /* Label styles */
+        label {
+            font-size: 16px;
+            font-weight: bold;
+            color: #555;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Image styles */
+        img {
+            margin-top: 10px;
+            border-radius: 12px;
+            border: 2px solid #ddd;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            max-width: 100px;
+            max-height: 100px;
+        }
+
+        img:hover {
+            transform: scale(1.1);
+            border-color: #ff6b6b;
+        }
+
+        /* Save button */
+        button[type="submit"] {
+            background: linear-gradient(135deg, #ff6b6b, #ff4757);
+            color: #fff;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(255, 107, 107, 0.4);
+        }
+
+        button[type="submit"]:hover {
+            background: linear-gradient(135deg, #ff4757, #ff6b6b);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 107, 107, 0.6);
+        }
+
+        /* Cancel button */
+        a {
+            display: inline-block;
+            text-align: center;
+            background: linear-gradient(135deg, #6c757d, #495057);
+            color: #fff;
+            padding: 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: background 0.3s ease, transform 0.2s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(108, 117, 125, 0.4);
+            margin-top: 5px;
+            text-align: center;
+            width: 100%;
+        }
+
+        a:hover {
+            background: linear-gradient(135deg, #495057, #6c757d);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(108, 117, 125, 0.6);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            form {
+                width: 90%;
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            input[type="text"],
+            input[type="number"],
+            textarea,
+            input[type="file"],
+            button[type="submit"],
+            a {
+                font-size: 14px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h1 th:text="${product.id} ? 'Edit Product' : 'Add New Product'"></h1>
+
+<form th:action="@{/products/save}" th:object="${product}" method="post" enctype="multipart/form-data">
+    <input type="hidden" th:field="*{id}" />
+    
+    <div>
+        <label>Name:</label>
+        <input type="text" th:field="*{name}" required />
+    </div>
+    
+    <div>
+        <label>Description:</label>
+        <textarea th:field="*{description}" required></textarea>
+    </div>
+    
+    <div>
+        <label>Price:</label>
+        <input type="number" th:field="*{price}" step="0.01" required />
+    </div>
+    
+    <div>
+        <label>Image:</label>
+        <input type="file" name="imageFile" />
+        <img th:if="${product.id != null}" 
+             th:src="@{'/products/image/' + ${product.id}}" 
+             alt="Product Image" width="100" height="100"/>
+    </div>
+    
+    <div>
+        <button type="submit">💾 Save</button>
+        <a href="/products">Cancel</a>
+    </div>
+</form>
+
+</body>
+</html>
